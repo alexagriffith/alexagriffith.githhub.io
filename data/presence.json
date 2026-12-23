@@ -12,7 +12,8 @@
       "name": "Alexa’s Input (AI)",
       "host": "Alexa Griffith",
       "description": "Alexa’s Input is a podcast about how technology actually moves forward. Hosted by Alexa Griffith, it features conversations with engineers, founders, CEOs, and leaders shaping today’s tech landscape. Each episode digs into the decisions behind the systems — what’s being built, what’s being questioned, and why it matters now.",
-      "short_description": "Alexa Griffith interviews engineers and founders about AI infrastructure, open source, and the decisions behind the technology we use."
+      "short_description": "Alexa Griffith interviews engineers and founders about AI infrastructure, open source, and the decisions behind the technology we use.",
+      "email": "alexa@alexasinputai.com"
     },
     "attention": {
       "name": "Attention Deficit",
@@ -20,7 +21,8 @@
         "Alexa Griffith",
         "Taylor Dolezal"
       ],
-      "description": "Attention Deficit is an AI podcast hosted by Alexa Griffith and Taylor Dolezal, covering agents, infrastructure, and what happens between the demo and production."
+      "description": "Attention Deficit is an AI podcast hosted by Alexa Griffith and Taylor Dolezal, covering agents, infrastructure, and what happens between the demo and production.",
+      "email": "alexagriffith@attentiondeficit.ai"
     }
   },
   "links": {
