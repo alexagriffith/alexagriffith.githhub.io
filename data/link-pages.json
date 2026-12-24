@@ -1,33 +1,58 @@
 {
-  "root": [
+  "media": [
     {
-      "title": "Podcasts",
-      "description": "Alexa’s Input (AI) · Attention Deficit",
-      "compact": true,
-      "items": [
-        {
-          "key": "listen",
-          "title": "Listen",
-          "description": "Choose your podcast app",
-          "icon": "♫",
-          "color": "purple"
+      "title": "Alexa’s Input (AI)",
+      "groups": {
+        "Listen & Watch": {
+          "alexas_youtube": "YouTube",
+          "alexas_spotify": "Spotify"
         },
-        {
-          "key": "watch",
-          "title": "Watch",
-          "description": "Full video episodes",
-          "icon": "▶",
-          "color": "red"
+        "Read": {
+          "alexas_substack": "Substack",
+          "alexas_input": "Website"
         },
-        {
-          "key": "socials",
-          "title": "Socials",
-          "description": "Clips & updates",
-          "icon": "✦",
-          "color": "teal"
+        "Socials": {
+          "alexas_instagram": "Instagram",
+          "alexas_tiktok": "TikTok"
         }
-      ]
+      },
+      "artwork": "alexasinput.jpg"
     },
+    {
+      "title": "Attention Deficit",
+      "groups": {
+        "Listen & Watch": {
+          "attention_youtube": "YouTube",
+          "attention_spotify": "Spotify"
+        },
+        "Read": {
+          "attention_substack": "Substack",
+          "attention": "Website"
+        }
+      },
+      "artwork": "attentiondeficitpod.jpg"
+    },
+    {
+      "title": "Bitches & Bots",
+      "groups": {
+        "Watch": {
+          "alexas_youtube": "YouTube"
+        },
+        "Read": {
+          "bitches_bots_substack": "Substack",
+          "bitches_bots": "Website"
+        },
+        "Socials": {
+          "bitches_bots_instagram": "Instagram"
+        }
+      },
+      "artwork": "bitchesandbots.jpg",
+      "details": {
+        "alexas_youtube": "@alexasinput"
+      }
+    }
+  ],
+  "root": [
     {
       "title": "Connect",
       "items": [
@@ -41,7 +66,7 @@
         {
           "key": "linkedin",
           "title": "LinkedIn",
-          "description": "Connect with Alexa",
+          "description": "/in/alexa-griffith/",
           "icon": "in",
           "color": "teal"
         },
@@ -77,22 +102,27 @@
           "description": "Articles on AI and inference",
           "icon": "↗",
           "color": "red"
-        },
-        {
-          "key": "alexas_substack",
-          "title": "Alexa’s Input on Substack",
-          "description": "Episode takeaways & writing",
-          "icon": "✎",
-          "color": "gold"
-        },
-        {
-          "key": "medium",
-          "title": "Medium",
-          "description": "Essays & earlier writing",
-          "icon": "M",
-          "color": "ink"
         }
-      ]
+      ],
+      "more": {
+        "title": "More writing",
+        "items": [
+          {
+            "key": "curiosity_log",
+            "title": "Curiosity Log",
+            "description": "Substack",
+            "icon": "✎",
+            "color": "gold"
+          },
+          {
+            "key": "medium",
+            "title": "Medium",
+            "description": "Essays & earlier writing",
+            "icon": "M",
+            "color": "ink"
+          }
+        ]
+      }
     },
     {
       "title": "Personal",
@@ -100,7 +130,7 @@
         {
           "key": "pickle",
           "title": "Rent my closet on Pickle",
-          "description": "@alexagriffith · gowns, bags & other fun pieces",
+          "description": "@alexagriffith\ngowns, bags & other fun pieces",
           "icon": "✧",
           "color": "green"
         },
@@ -117,13 +147,6 @@
           "description": "@alexagriffith",
           "icon": "IG",
           "color": "red"
-        },
-        {
-          "key": "x",
-          "title": "X",
-          "description": "@alexa_griffith_",
-          "icon": "𝕏",
-          "color": "ink"
         }
       ]
     }
@@ -218,16 +241,16 @@
             {
               "key": "alexas_youtube",
               "title": "Watch on YouTube",
-              "description": "@alexasinput · full video conversations",
+              "description": "@alexasinput\nfull video conversations",
               "icon": "▶",
               "color": "red"
             },
             {
-              "key": "alexas_input",
-              "title": "Explore the show",
-              "description": "Episodes and takeaways",
-              "icon": "↗",
-              "color": "purple"
+              "key": "alexas_spotify",
+              "title": "Spotify",
+              "description": "Listen & watch",
+              "icon": "♫",
+              "color": "green"
             }
           ]
         },
@@ -237,16 +260,16 @@
             {
               "key": "attention_youtube",
               "title": "Watch on YouTube",
-              "description": "@AttentionDeficitAI · full video episodes",
+              "description": "@AttentionDeficitAI\nfull video episodes",
               "icon": "▶",
               "color": "red"
             },
             {
-              "key": "attention",
-              "title": "Explore the show",
-              "description": "Episodes and interactive resources",
-              "icon": "↗",
-              "color": "purple"
+              "key": "attention_spotify",
+              "title": "Spotify",
+              "description": "Listen & watch",
+              "icon": "♫",
+              "color": "green"
             }
           ]
         }
@@ -262,14 +285,14 @@
             {
               "key": "alexas_instagram",
               "title": "Instagram",
-              "description": "@alexasinput · clips & conversations",
+              "description": "@alexasinput\nclips & conversations",
               "icon": "IG",
               "color": "red"
             },
             {
               "key": "alexas_tiktok",
               "title": "TikTok",
-              "description": "@alexasinput · podcast clips",
+              "description": "@alexasinput\npodcast clips",
               "icon": "TT",
               "color": "ink"
             },
@@ -321,7 +344,7 @@
             {
               "key": "linkedin",
               "title": "LinkedIn",
-              "description": "Technical posts & conversations",
+              "description": "/in/alexa-griffith/",
               "icon": "in",
               "color": "teal"
             },
