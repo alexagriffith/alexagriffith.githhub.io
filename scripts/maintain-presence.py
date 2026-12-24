@@ -152,7 +152,8 @@ def refresh(site):
         # refreshes. Entries already outside that region are not duplicated.
         outside = replace_region(source, "writing", "")
         recent = [a for a in snapshots.get("writing", []) if a["url"] not in outside]
-        body = "\n".join('<li><a href="' + esc(a["url"]) + '">' + esc(a["title"]) + '</a> [' + a["date"] + ']</li>' for a in recent)
+        day = lambda value: dt.date.fromisoformat(value).strftime("%B %-d, %Y")
+        body = "\n".join('<li><div><a class="name" href="' + esc(a["url"]) + '">' + esc(a["title"]) + '</a></div><span class="meta">' + day(a["date"]) + '</span></li>' for a in recent)
         if snapshots.get("writing"):
             source = replace_region(source, "writing", "\n" + body + "\n")
         if source != path.read_text():

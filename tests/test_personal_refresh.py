@@ -47,8 +47,9 @@ class RefreshTests(unittest.TestCase):
         def without_writing(value):
             return value.split('<!-- presence:writing:start -->')[0] + value.split('<!-- presence:writing:end -->')[1]
         self.assertEqual(without_writing(source), without_writing(self.before))
-        self.assertIn('src="https://anchor.fm/alexagriffith/embed"', source)
-        self.assertIn('class="collapse show" id="redHatContent"', source)
+        self.assertIn('<span class="meta">November 20, 2026</span>', source)
+        for section in ('about', 'podcasts', 'alexas-input', 'attention-deficit', 'bots', 'links', 'organizations', 'talks', 'interviews', 'writing', 'publications', 'experience', 'contact'):
+            self.assertIn('id="' + section + '"', source)
         return source
 
     def test_valid_feeds_refresh_writing_without_episode_rows(self):

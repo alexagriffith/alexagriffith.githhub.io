@@ -1,81 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Resume - Alexa Griffith</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume - Alexa Griffith</title>
 
-    <!-- SEO Meta Tags -->
-    <link rel="canonical" href="https://alexagriffith.com/resume.html">
-    <meta name="description" content="Alexa Griffith - Resume. Senior Principal Software Engineer at Red Hat specializing in AI infrastructure and cloud-native platforms.">
-    <meta name="author" content="Alexa Griffith">
+<!-- SEO Meta Tags -->
+<link rel="canonical" href="https://alexagriffith.com/resume.html">
+<meta name="description" content="Alexa Griffith - Resume. Senior Principal Software Engineer at Red Hat specializing in AI infrastructure and cloud-native platforms.">
+<meta name="author" content="Alexa Griffith">
 
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- Favicons -->
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+/* Same type and colors as index.html. The text is the live resume page, unchanged. */
+@font-face{
+  font-family:"AV Text";font-weight:300 700;font-display:swap;
+  src:url(assets/alexaverse/space-grotesk.ttf) format("truetype");
+}
+@font-face{
+  font-family:"AV Display";font-style:italic;font-weight:700;
+  src:url(assets/alexaverse/barlow.ttf) format("truetype")
+}
+:root{
+  --paper:#e8e4fd; --window:#faf8ff; --ink:#151636; --dim:#555475;
+  --blue:#192e91; --bar:#293fa4; --hot:#a41557; --blush:#fee1f4; --yellow:#fbce55;
+  --line:#c9c4e5; --edge:#565999;
+  --stage:radial-gradient(ellipse 75% 85% at 50% 42%,#fff3fb 0,#fee1f4 48%,#e6d5f7 100%);
+  --tint:#ece7ff;
+  --gap:20px; --head:72px; --r:10px; --hit:44px;
+  --t-sub:17px; --t-body:15.5px; --t-row:15px; --t-small:13.5px; --t-button:14.5px;
+  --display:"AV Display","Barlow Condensed","Avenir Next Condensed","Arial Narrow",Arial,sans-serif;
+  --text:"AV Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  scroll-padding-top:calc(var(--head) + 14px);
+}
+.dark{
+  color-scheme:dark;
+  --paper:#161531; --window:#222140; --ink:#faf8ff; --dim:#c8c4e5;
+  --blue:#bccaff; --hot:#ff9dc8; --line:#514f76; --edge:#8b88ca;
+  --stage:radial-gradient(ellipse 75% 85% at 50% 42%,#4a2f5e 0,#33285a 48%,#1f1d42 100%);
+  --tint:#33315c;
+}
 
-    <!-- Resource Hints for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 
-    <!-- Stylesheets -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora&display=swap">
-    <link rel="stylesheet" href="assets/css/Article-Clean.css">
-    <link rel="stylesheet" href="assets/css/styles.css">
-
-    <!-- Prevent flash of light mode on page load -->
-    <script>
-        (function() {
-            const theme = localStorage.getItem('theme') ||
-                         (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-bs-theme', theme);
-        })();
-    </script>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--text)}
+a{color:var(--blue);text-underline-offset:.22em}a:hover{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.wrap{width:min(960px,100% - 32px);margin-inline:auto}
+.mast{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;align-items:center;gap:10px;height:var(--head)}
+.brand{margin-right:auto;font:italic 700 30px/1 var(--display);color:var(--blue);text-decoration:none}
+.btn{display:grid;place-items:center;min-width:var(--hit);min-height:var(--hit);padding:0 14px;border:1px solid var(--line);border-radius:var(--r);color:var(--blue);background:var(--tint);font:600 14.5px/1.2 var(--text);text-decoration:none;cursor:pointer}
+.btn:hover{color:#fff;background:var(--bar);border-color:var(--bar)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.sheet{margin-block:32px 56px;padding:6px 6px 34px;border:1px solid var(--edge);border-radius:14px;background:var(--window);box-shadow:0 14px 40px #4a1f8f26}
+.intro{padding:26px 24px 24px;border-radius:var(--r);color:#fff;background:linear-gradient(100deg,#192e91,#293fa4 60%,#5a4fc0);text-align:center}
+.intro a{color:#fff}.intro a:hover{color:#ffb3db}
+h1{margin:0 0 8px;font:italic 700 clamp(44px,7vw,60px)/1 var(--display);letter-spacing:-.015em}
+.intro p{margin:0;font-size:15.5px;line-height:1.9;overflow-wrap:anywhere}
+.text{padding:0 26px}
+h2{margin:38px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--hot);color:var(--blue);font:italic 700 32px/1.1 var(--display);letter-spacing:-.01em}
+h3{margin:26px 0 6px;color:var(--hot);font-size:18px;font-weight:600;line-height:1.35}
+h3:has(.side),p:has(>.side){display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px}
+.side{color:var(--dim);font-size:14.5px;font-weight:400}
+p{margin:0 0 10px}strong{font-weight:600}
+ul{margin:0 0 12px;padding-left:20px}li{margin:7px 0;padding-left:4px}li::marker{color:var(--hot)}
+@media(max-width:600px){.text{padding:0 12px}.intro{padding-inline:12px}}
+@media print{.mast{display:none}body,.sheet{background:#fff;color:#000;border:0;box-shadow:none;margin:0;font-size:11pt}.intro{background:none;color:#000}.intro a{color:#000}}
+</style>
 </head>
-
 <body>
-    <!-- Skip to main content link for accessibility -->
-    <a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
-
-    <!-- Sticky Navigation Bar -->
-    <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">Alexa Griffith</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#podcasts">Podcasts</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#organizations">Organizations</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#talks">Talks</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#writing">Writing</a></li>
-                    <li class="nav-item"><a class="nav-link" href="personal.html">Personal</a></li>
-                    <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
-                    <li class="nav-item">
-                        <button class="btn btn-sm" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle dark mode">
-                            <i class="fas fa-moon"></i>
-                        </button>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <div class="article-clean" role="main" id="main-content">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-10 col-xl-8 offset-lg-1 offset-xl-2">
+<header class="mast"><div class="wrap"><a class="brand" href="index.html">Alexa Griffith</a><a class="btn" href="index.html">Back to site</a><button class="btn theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<main class="wrap sheet">
                     <div class="intro">
-                        <h1 class="text-center">Alexa Griffith</h1>
-                        <p class="text-center">
+                        <h1>Alexa Griffith</h1>
+                        <p>
                             <a href="mailto:alexa.nicole.griffith@gmail.com">alexa.nicole.griffith@gmail.com</a> | New York, NY<br>
                             <a href="https://linktr.ee/alexagriffith">LinkTree</a> |
                             <a href="https://www.linkedin.com/in/alexa-griffith/">LinkedIn</a> |
@@ -88,16 +89,16 @@
 
                         <h2>Professional Experience</h2>
 
-                        <h3>Red Hat <span style="float: right; font-weight: normal; font-size: 0.9em;">New York, NY</span></h3>
-                        <p><strong>Senior Principal Software Engineer - Forward Deployed Engineer</strong> <span style="float: right;">April 2026 - Present</span></p>
+                        <h3>Red Hat <span class="side">New York, NY</span></h3>
+                        <p><strong>Senior Principal Software Engineer - Forward Deployed Engineer</strong> <span class="side">April 2026 - Present</span></p>
                         <ul>
                             <li>Work directly with engineering teams to design, optimize, and operate production AI systems in real-world environments.</li>
                             <li>Build and deploy large-scale LLM inference systems focusing on distributed serving, optimization, and inference infrastructure and platforms.</li>
                             <li>Leverage open source tools including vLLM, llm-d, KServe, and Envoy AI Gateway to deliver scalable AI solutions.</li>
                         </ul>
 
-                        <h3>Bloomberg <span style="float: right; font-weight: normal; font-size: 0.9em;">New York, NY</span></h3>
-                        <p><strong>Senior Software Engineer - Inference Platform Team</strong> <span style="float: right;">January 2022 - April 2026 (4 yrs 4 mos)</span></p>
+                        <h3>Bloomberg <span class="side">New York, NY</span></h3>
+                        <p><strong>Senior Software Engineer - Inference Platform Team</strong> <span class="side">January 2022 - April 2026 (4 yrs 4 mos)</span></p>
                         <ul>
                             <li>Lead engineer on Bloomberg's internal GenAI inference platform built on Kubernetes, KServe, and Envoy AI Gateway, powering production ML and LLM workloads across multiple clusters and environments.</li>
                             <li>Designed and implemented core transformation logic in Envoy AI Gateway across providers, and multimodal/streaming/tool-calling use cases, enabling a single consistent API.</li>
@@ -111,19 +112,19 @@
                             <li>Drove cross-team initiatives with SRE, product, and other platform teams regularly.</li>
                         </ul>
 
-                        <h3>Bluecore <span style="float: right; font-weight: normal; font-size: 0.9em;">New York, NY</span></h3>
-                        <p><strong>Software Engineer 1.2 - Data Science & Analytics Infrastructure Teams</strong> <span style="float: right;">August 2019 - January 2022 (2 yrs 6 mos)</span></p>
+                        <h3>Bluecore <span class="side">New York, NY</span></h3>
+                        <p><strong>Software Engineer 1.2 - Data Science &amp; Analytics Infrastructure Teams</strong> <span class="side">August 2019 - January 2022 (2 yrs 6 mos)</span></p>
                         <ul>
-                            <li>Decreased analytics UI response time by 95% (~2 minutes to sub-seconds) by leading a multi-quarter project for the design and development of a new gRPC-based Go API; main on-call for new & legacy systems.</li>
+                            <li>Decreased analytics UI response time by 95% (~2 minutes to sub-seconds) by leading a multi-quarter project for the design and development of a new gRPC-based Go API; main on-call for new &amp; legacy systems.</li>
                             <li>Pioneered the design and cross-team discussions for a standardized authentication and authorization service implementation for Bluecore's GKE-based microservices.</li>
                             <li>Contributed crucial features such as database lock handling and a data generator service for our high throughput, low latency streaming architecture written in Python/Java.</li>
                             <li>Created a SQL parser tool with a UI to visualize similarities in complex queries using d3/Python/JavaScript and consolidate 50% of the analytics endpoints.</li>
                             <li>Managed Airflow infrastructure, added new features, and created optimized DAGs for ETL workflows.</li>
-                            <li>Led and designed Looker integration usage for Bluecore's UI used by 600+ clients & created self service features for users.</li>
+                            <li>Led and designed Looker integration usage for Bluecore's UI used by 600+ clients &amp; created self service features for users.</li>
                         </ul>
 
-                        <h2>Open Source, Leadership & Activities</h2>
-                        <p style="margin-bottom: 0.5rem;"><em>See full list at <a href="https://alexagriffith.com">alexagriffith.com</a></em></p>
+                        <h2>Open Source, Leadership &amp; Activities</h2>
+                        <p><em>See full list at <a href="https://alexagriffith.com">alexagriffith.com</a></em></p>
 
                         <h3>Open Source</h3>
                         <ul>
@@ -131,7 +132,7 @@
                             <li>Active participant in Kubernetes, CNCF, and AI-platform working groups.</li>
                         </ul>
 
-                        <h3>Speaking & Writing</h3>
+                        <h3>Speaking &amp; Writing</h3>
                         <ul>
                             <li>Conference speaker at: <strong>KubeCon EU/NA/JP/China, SRECon Dublin, KubeCrash, Grace Hopper</strong> and Bloomberg Developer Conference (BDC), with talks on GenAI platforms, KServe, SLOs/SRE for AI, and Kubernetes-based inference.</li>
                             <li>Host of <strong>"Alexa's Input (AI)"</strong> podcast, interviewing engineers and open-source leaders (+50 episodes total; ~1 per month). Published on podcast apps, YouTube, and Substack blog. Notable guests include <strong>Kelsey Hightower, Joe Beda, Dan Walsh</strong>.</li>
@@ -146,7 +147,7 @@
                             </li>
                         </ul>
 
-                        <h3>CNCF & Industry Roles</h3>
+                        <h3>CNCF &amp; Industry Roles</h3>
                         <ul>
                             <li><a href="https://merge-forward.github.io/ambassador/ambassadors/alexa-griffith.html"><strong>Ambassador:</strong> Merge Forward</a>.</li>
                             <li><strong>Technical Advisory Group (TAG) Infrastructure – Tech Lead</strong> (CNCF).</li>
@@ -154,7 +155,7 @@
                             <li><strong>Lead SME</strong> for Cloud Native Platform Associate Advisory Council; Advisory Panel Member for Cloud Native Platform Engineer Advisory Council.</li>
                         </ul>
 
-                        <h3>Internal Culture & Mentorship</h3>
+                        <h3>Internal Culture &amp; Mentorship</h3>
                         <ul>
                             <li>Mentored interns and engineers interested in platform/inference work; ran debugging workshops and KServe training sessions across offices.</li>
                             <li>Represented Bloomberg at recruitment events, Kubernetes meetups, and open-source showcases.</li>
@@ -163,31 +164,25 @@
                         <h2>Technical Skills</h2>
                         <ul>
                             <li><strong>Languages:</strong> Go, Python</li>
-                            <li><strong>Cloud & Infra:</strong> Kubernetes, KServe, Envoy AI Gateway, Istio, Prometheus, Grafana, Helm, Terraform, Docker, Knative</li>
+                            <li><strong>Cloud &amp; Infra:</strong> Kubernetes, KServe, Envoy AI Gateway, Istio, Prometheus, Grafana, Helm, Terraform, Docker, Knative</li>
                             <li><strong>Cloud Providers:</strong> AWS (EKS, Bedrock), GCP (GKE, Pub/Sub, BigQuery, Bigtable, CloudSQL, load balancers)</li>
-                            <li><strong>Data & Streaming:</strong> BigQuery/Bigtable, PostgreSQL, Kafka</li>
+                            <li><strong>Data &amp; Streaming:</strong> BigQuery/Bigtable, PostgreSQL, Kafka</li>
                         </ul>
 
                         <h2>Education</h2>
-                        <h3>University of Tennessee, Knoxville <span style="float: right; font-weight: normal; font-size: 0.9em;">2014 - 2019</span></h3>
+                        <h3>University of Tennessee, Knoxville <span class="side">2014 - 2019</span></h3>
                         <p>
                             <strong>B.S. in Honors Chemistry</strong>, American Chemical Society certified<br>
                             Minor in Hispanic Studies<br>
                             <em>Magna Cum Laude</em>
                         </p>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Back to Top Button -->
-    <button id="backToTop" class="btn btn-primary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top" style="display: none;">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    <script src="assets/js/theme-toggle.js"></script>
+</main>
+<script>
+const theme = document.querySelector('.theme'), key = 'alexaverse:theme';
+const set = dark => { document.body.classList.toggle('dark', dark); theme.setAttribute('aria-pressed', dark) };
+try { set(localStorage.getItem(key) === 'dark') } catch {}
+theme.onclick = () => { const d = !document.body.classList.contains('dark'); set(d); try { localStorage.setItem(key, d ? 'dark' : 'light') } catch {} };
+</script>
 </body>
-
 </html>
