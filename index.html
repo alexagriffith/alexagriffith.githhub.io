@@ -199,8 +199,8 @@ body:not(.ready) :is(.switch,.theme){display:none}
 #bots .join{margin:14px 0}
 .look,.rim{display:none}
 .desk{overscroll-behavior-x:none}
-.desk .stage{--w:min(1480px,100vw - 96px,max(1140px,78vw));position:relative;isolation:isolate;overflow:clip;min-height:calc(100svh - var(--head));padding:44px 0 120px;background:var(--stage);touch-action:pan-y}
-.sea{position:fixed;inset:var(--head) 0 0;z-index:-1;width:100%;height:calc(100svh - var(--head));pointer-events:none}
+.desk .stage{--w:min(1480px,100vw - 96px,max(1140px,78vw));position:relative;isolation:isolate;overflow:clip;min-height:calc(100svh - var(--head));min-height:calc(100dvh - var(--head));padding:44px 0 120px;background:var(--stage);touch-action:pan-y}
+.sea{position:fixed;inset:var(--head) 0 0;z-index:-1;width:100%;height:calc(100svh - var(--head));height:calc(100dvh - var(--head));pointer-events:none}
 .desk .ring{position:relative;perspective:1600px}
 .desk .view{position:absolute;top:0;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);max-height:calc(100svh - var(--head) - 130px);overflow:clip;overflow-clip-margin:6px}
 .desk .view.on{position:relative;max-height:none;overflow:visible}
