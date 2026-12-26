@@ -1042,8 +1042,11 @@ function face(i) {                                 // bring one place in front o
 function measure() { stride = places[0].offsetWidth * 1.06 + 30 }
 const go = i => { if (places[i]) location.hash = $('.window', places[i]).id };
 /* The edge of the lenses, with the bridge of the nose holding the zoom control. */
-function frameView() {
-  const w = innerWidth, h = innerHeight - $('.mast').offsetHeight, small = w < 721;
+function frameView() {                              // drawn to the frame's own box: on a phone the browser bars resize it without a resize event
+  const box = $('.rim').getBoundingClientRect();
+  const w = Math.round(box.width) || innerWidth, h = Math.round(box.height) || innerHeight - $('.mast').offsetHeight, small = w < 721;
+  if (frameView.w === w && frameView.h === h) return;
+  frameView.w = w; frameView.h = h;
   const m = small ? 5 : 10, r = small ? 34 : Math.min(120, h * .17), c = r * .35, x = w / 2, n = small ? 62 : 82, up = small ? 54 : 62;
   const W = w - m, H = h - m;
   const d = `M${m + r} ${m}H${W - r}C${W - c} ${m} ${W} ${m + c} ${W} ${m + r}V${H - r}C${W} ${H - c} ${W - c} ${H} ${W - r} ${H}`
@@ -1052,10 +1055,13 @@ function frameView() {
   const glow = Array.from({ length: 22 }, (_, i) => [6 + i * (small ? 1.6 : 6), .012 + .0011 * (22 - i)]).map(([s, o]) => `<path d="${d}" stroke="#8a45d6" stroke-width="${s}" stroke-opacity="${o}"/>`).join('');
   const svg = $('.rim svg');
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.setAttribute('preserveAspectRatio', 'none');   // never letterbox between redraws
   svg.innerHTML = `<g fill="none">${glow}<path d="${d}" stroke="#6fe3ff" stroke-width="2" stroke-opacity=".8" transform="translate(${w * .003} ${h * .003}) scale(.994)"/></g>`
     + `<path fill="#2a1540" fill-rule="evenodd" d="M0 0H${w}V${h}H0Z${d}"/><path d="${d}" fill="none" stroke="#ff9dc8" stroke-width="2.5"/>`;
 }
 addEventListener('resize', () => { if (!isDesk()) return; frameView(); if (zoomed) return; measure(); pose() });
+if (window.ResizeObserver) new ResizeObserver(() => { if (isDesk()) frameView() }).observe($('.rim'));
+window.visualViewport?.addEventListener('resize', () => { if (isDesk()) frameView() });
 addEventListener('scroll', () => { if (isDesk() && !zoomed && look !== at) pose() }, { passive: true });
 
 /* Swipe or drag moves to the next section. A click outside the popup closes it. */
