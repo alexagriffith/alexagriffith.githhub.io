@@ -205,8 +205,12 @@ body:not(.ready) :is(.switch,.theme){display:none}
 .desk .view{position:absolute;top:0;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);max-height:calc(100svh - var(--head) - 130px);overflow:clip;overflow-clip-margin:6px}
 .desk .view.on{position:relative;max-height:none;overflow:visible}
 .desk .view.was{max-height:none}
-.desk .rim{display:block;position:fixed;inset:var(--head) 0 0;z-index:8;overflow:hidden;pointer-events:none}
+.desk .rim{display:block;position:fixed;inset:var(--head) 0 0;z-index:8;pointer-events:none}
 .rim svg{display:block;width:100%;height:100%}
+.desk .rim::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:112px;background:linear-gradient(#e6d5f700,#e4d2f6 58%);transition:opacity 260ms}
+.desk .rim::after{content:"";position:absolute;inset:100% 0 auto;height:60vh;background:#2a1540}
+.dark.desk .rim::before{background:linear-gradient(#1f1d4200,#211d46 58%)}
+.desk.zoomed .rim::before{opacity:0}
 .desk .look{display:block;position:fixed;z-index:9;left:50%;bottom:0;translate:-50% 0;color:#fff}
 .look button{display:flex;align-items:center;justify-content:center;gap:12px;min-width:164px;height:62px;padding:0 6px;border-radius:18px;font:italic 700 21px/1 var(--display)}
 .look button:hover{color:#ffb3db}
@@ -443,6 +447,8 @@ footer a{display:flex;align-items:center;min-height:44px;font-weight:600}
   .desk .inside{padding:12px 15px 16px}
   .desk .home h1{font-size:clamp(36px,11.3vw,44px)}.desk .home .story p{font-size:16px}
   .look button{height:54px;min-width:132px;gap:10px;font-size:18px}
+  .desk .rim::before{height:98px}
+  .desk .window,.dark.desk .window{border-color:transparent;box-shadow:none}
   :is(.zoomed .map,.map.passing){--mw:calc(100vw - 36px);--tall:calc(100svh - var(--head) - 112px)}
   [data-home="2"] .doors{--tw:calc((100vw - 60px)/3);gap:12px}[data-home="2"] a:nth-child(n){transform:none}[data-home="2"] a.lit{scale:1.02}[data-home="2"] .name{padding:7px 10px;font-size:clamp(15px,2.9vw,20px)}
   [data-home="4"] .big{width:100%;height:auto}[data-home="4"]{grid-template-rows:auto auto;align-content:space-between}
