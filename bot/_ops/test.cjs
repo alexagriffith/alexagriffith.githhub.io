@@ -16,6 +16,7 @@ function post(ticket,choice='human',pathInfo=''){
  assert(!locked);return result
 }
 assert.equal(get().bot,0);
+assert.equal(get().trend.length,0);
 assert.equal(post('bad').error,'invalid');
 const id=get('check').ticket;
 assert.equal(post(id).error,'expired');
@@ -32,5 +33,36 @@ assert.equal(post(a.ticket).error,'expired');
 for(let i=0;i<58;i++)assert.equal(post(get().ticket).vote,'human');
 assert.equal(post(get().ticket).error,'limit');
 assert.equal(db.size,2);
-for(const v of db.values())assert(Object.values(JSON.parse(v)).every(Number.isSafeInteger))
+for(const v of db.values()){
+ const {trend,...counts}=JSON.parse(v);
+ assert(Object.values(counts).every(Number.isSafeInteger));
+ assert.equal(trend.length,1);
+ assert(trend.every(point=>point.length===2 && point.every(Number.isSafeInteger)));
+}
 console.log('PASS valid votes, two clients, replay, invalid input, lock contention, test isolation, persistent totals, expiry, rate limit and aggregate-only storage');
+
+const history={human:1,bot:3,trend:[]};
+const start=Date.UTC(2026,11,28,21,0,0);
+ctx.observe_(history,start);
+assert.equal(history.trend[0][1],250);
+history.human=3;
+ctx.observe_(history,start+10000);
+assert.equal(history.trend.length,1);
+assert.equal(history.trend[0][1],500);
+for(let i=1;i<=350;i++)ctx.observe_(history,start+300000*i);
+assert.equal(history.trend.length,288);
+assert(history.trend.every(([t,y],i)=>y===500 && (!i||t>history.trend[i-1][0])));
+assert(Buffer.byteLength(JSON.stringify(history))<8000);
+const legacy={human:7,bot:21,day:1,minute:1,daily:4,burst:2};
+db.set('public',JSON.stringify(legacy));
+cache.clear();
+const old=get();
+assert.equal(old.human,7);assert.equal(old.bot,21);
+assert.deepEqual(JSON.parse(db.get('public')),legacy);
+const next=post(old.ticket,'human');
+assert.equal(next.human,8);assert.equal(next.bot,21);
+assert.equal(next.trend.at(-1)[1],276);
+assert.equal(post(old.ticket,'bot').human,8);
+assert.equal(post(old.ticket,'bot').trend.length,next.trend.length);
+assert(!JSON.stringify(next.trend).includes(old.ticket));
+console.log("PASS legacy counts, no write on reads, isolated samples, rounding, replacement, unchanged intervals, bounded history");

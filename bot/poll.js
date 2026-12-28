@@ -50,6 +50,136 @@ function confirmVote(value) {
   statusLine.textContent = 'You voted ' + choice.toUpperCase();
   lockButtons();
 }
+// History is optional. A malformed/missing chart must never block voting.
+function drawTrend(history, current, now) {
+  const figure = document.querySelector('#trend');
+  const plot = document.querySelector('#plot');
+  const svg = plot.querySelector('svg');
+  const dates = figure.querySelector('.dates');
+  const points = [];
+  if (Array.isArray(history)) {
+    for (const pair of history.slice(-288)) {
+      if (!Array.isArray(pair) || pair.length !== 2) continue;
+      const [t,p] = pair;
+      if (!Number.isSafeInteger(t) || t < 1 || t > now || !Number.isInteger(p) || p < 0 || p > 1000) continue;
+      if (points.length && t <= points.at(-1)[0]) continue;
+      points.push([t,p]);
+    }
+  }
+  // The latest point is the tally actually received by this browser.
+  const last = points.at(-1);
+  if (!last || (last[0] < now && (now-last[0] >= 60 || last[1] !== current))) points.push([now,current]);
+  else last[1] = current;
+
+  const first = points[0][0], end = points.at(-1)[0];
+  const zone = {timeZone:'America/New_York'};
+  const day = new Intl.DateTimeFormat('en-US',{...zone,month:'short',day:'numeric'});
+  const clock = new Intl.DateTimeFormat('en-US',{...zone,hour:'numeric',minute:'2-digit'});
+  const sameDay = day.format(first*1000) === day.format(end*1000);
+  const label = t => (sameDay ? '' : day.format(t*1000)+' ') + clock.format(t*1000);
+  const detail = new Intl.DateTimeFormat('en-US',{...zone,hour:'numeric',minute:'2-digit',second:'2-digit'});
+  const time = t => day.format(t*1000)+', '+detail.format(t*1000)+' ET';
+  const pct = p => p/10+'%';
+  const max = points.length-1;
+  const text = (el, value) => {
+    const span = document.createElement('span');
+    span.textContent = value;
+    el.append(span);
+  };
+  figure.hidden = false;
+  const width = plot.clientWidth, height = plot.clientHeight;
+  const x = t => max ? 6+(width-12)*(t-first)/(end-first) : width/2;
+  const y = p => 8+(height-16)*(1-p/1000);
+  svg.replaceChildren();
+  function add(name, cls, attrs) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg',name);
+    el.setAttribute('class',cls);
+    for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    svg.append(el);
+    return el;
+  }
+  for (const p of [0,250,500,750,1000]) add('line',p===500?'track mid':'track',{x1:0,x2:width,y1:y(p),y2:y(p)});
+  if (max) {
+    for (const kind of ['human','bot']) {
+      const coords = points.map(([t,p]) => x(t)+','+y(kind==='bot'?1000-p:p));
+      add('polyline','trace '+kind,{points:coords.join(' ')});
+    }
+  }
+  const guide = add('line','guide',{y1:4,y2:height-4});
+  const human = add('circle','marker human',{r:5});
+  const bot = add('circle','marker bot',{r:5});
+  const keys = figure.querySelectorAll('.key span');
+  let index = max;
+  plot.setAttribute('role', max ? 'slider':'img');
+  if (max) {
+    plot.tabIndex = 0;
+    plot.setAttribute('aria-valuemin','0');
+    plot.setAttribute('aria-valuemax',max);
+  } else {
+    for (const attr of ['tabindex','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext']) plot.removeAttribute(attr);
+  }
+  function select(i, inspect) {
+    index = i;
+    const [t,p] = points[i];
+    const tie = p === 500;
+    guide.style.display = inspect ? '' : 'none';
+    guide.setAttribute('x1',x(t)); guide.setAttribute('x2',x(t));
+    human.setAttribute('cx',x(t)); human.setAttribute('cy',y(p));
+    human.setAttribute('r',tie?7:5);
+    bot.setAttribute('cx',x(t)); bot.setAttribute('cy',y(1000-p));
+    bot.setAttribute('r',tie?3.5:5);
+    keys[0].parentElement.toggleAttribute('data-inspect',inspect);
+    keys[0].textContent = 'Human'+(inspect?' '+pct(p):'');
+    keys[1].textContent = 'Bot'+(inspect?' '+pct(1000-p):'');
+    const reading = time(t)+', Human '+pct(p)+', Bot '+pct(1000-p);
+    dates.replaceChildren();
+    if (inspect || !max) text(dates,time(t));
+    else if (label(first)===label(end)) text(dates,detail.format(first*1000)+' – '+detail.format(end*1000)+' ET');
+    else {
+      text(dates,label(first));
+      text(dates,label(end)+' ET');
+    }
+    if (max) {
+      plot.setAttribute('aria-label','Vote share over time');
+      plot.setAttribute('aria-valuenow',i);
+      plot.setAttribute('aria-valuetext',reading);
+    } else plot.setAttribute('aria-label',reading);
+  }
+  function pointer(e) {
+    if (!max) return;
+    const offset = e.clientX-plot.getBoundingClientRect().left;
+    let best = 0;
+    for (let j=1; j<=max; j++) {
+      if (Math.abs(x(points[j][0])-offset)<Math.abs(x(points[best][0])-offset)) best=j;
+    }
+    select(best,true);
+  }
+  plot.onpointerdown = pointer;
+  plot.onpointermove = pointer;
+  plot.onpointerleave = e => { if (e.pointerType==='mouse' && !plot.matches(':focus-visible')) select(max,false); };
+  plot.onblur = () => select(max,false);
+  plot.onfocus = () => { if (max && plot.matches(':focus-visible')) select(index,true); };
+  plot.onkeydown = e => {
+    if (!max) return;
+    const next = {Home:0,End:max,ArrowLeft:index-1,ArrowDown:index-1,ArrowRight:index+1,ArrowUp:index+1}[e.key];
+    if (e.key==='Escape') select(max,false);
+    if (!Number.isInteger(next)) return;
+    e.preventDefault();
+    select(Math.min(max,Math.max(0,next)),true);
+  };
+  select(max,false);
+}
+
+let chartState = null;
+function renderTrend() {
+  const figure = document.querySelector('#trend');
+  if (!figure) return;
+  if (!chartState) { figure.hidden = true; return; }
+  try { drawTrend(...chartState); }
+  catch { figure.hidden = true; }
+}
+window.addEventListener('resize',renderTrend);
+
 function totals(data) {
   const {human,bot} = data;
   if (![human,bot,human+bot].every(n => Number.isSafeInteger(n) && n >= 0)) throw Error();
@@ -63,6 +193,8 @@ function totals(data) {
     result.hidden = !total;
     result.textContent = total ? percent + '%' : '';
   }
+  chartState = total ? [data.trend, pct, Math.floor(Date.now()/1000)] : null;
+  renderTrend();
 }
 async function request(wantTicket, ballot) {
   const controller = new AbortController();

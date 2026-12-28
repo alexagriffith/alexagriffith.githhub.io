@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright, expect
 import os
 import re
 import uuid
+import time
 
 base = 'http://127.0.0.1:8764/bot/'
 sample = Path('bot/index.html').read_text()
@@ -27,7 +28,7 @@ with sync_playwright() as pw:
     if os.getenv('CHROMIUM_BIN'):
         opts['executable_path'] = os.environ['CHROMIUM_BIN']
     browser = pw.chromium.launch(headless=True, **opts)
-    for mode in ['zero','rounding','offline','server','dropped','timeout','busy','expired','stale','missing','old','blocked']:
+    for mode in ['zero','rounding','offline','server','dropped','timeout','busy','expired','stale','missing','old','blocked','flat','change','malformed']:
         page = browser.new_page(viewport={'width':390,'height':844}, reduced_motion='reduce')
         page.set_default_timeout(4000)
         posts,errors = [],[]
@@ -48,11 +49,15 @@ with sync_playwright() as pw:
             if mode=='server':return route.fulfill(status=503)
             if req.method=='GET':
                 n = 0 if mode=='zero' else 1
-                return route.fulfill(json={'ticket':str(uuid.uuid4()),'human':n,'bot':2*n})
+                now=int(time.time())
+                data={'ticket':str(uuid.uuid4()),'human':n,'bot':2*n}
+                if mode=='flat': data['trend']=[[now-600,333],[now-300,333]]
+                if mode=='change': data['trend']=[[now-900,0],[now-600,1000],[now-300,500]]
+                if mode=='malformed': data['trend']=[None,[now+90,300],[0,0],[now-60,1200]]
+                return route.fulfill(json=data)
             posts.append(req.post_data)
             if mode=='dropped' and len(posts)==1:return route.abort()
             if mode=='timeout':
-                import time
                 time.sleep(.12)
                 return route.abort()
             if mode in ['busy','expired']:return route.fulfill(json={'error':'limit' if mode=='busy' else mode})
@@ -64,9 +69,11 @@ with sync_playwright() as pw:
         if mode in ['server','offline']:
             expect(page.locator('#retry')).to_be_visible()
             assert first.is_disabled() and not posts
+            expect(page.locator('#trend')).to_be_hidden()
         else:
             expect(first).to_be_enabled()
             if mode=='zero':
+                expect(page.locator('#trend')).to_be_hidden()
                 assert not page.locator('button span:visible').count()
                 for w in [320,360,375,390,412,768,815,816,900,1280,1440]:
                     page.set_viewport_size(dict(width=w,height=800))
@@ -75,6 +82,31 @@ with sync_playwright() as pw:
                         assert elem.bounding_box()['height']>=44
             if mode=='rounding':
                 assert page.locator('button span').all_text_contents()==['33.3%','66.7%']
+            plot=page.locator('#plot')
+            if mode in ('rounding','malformed'):
+                assert plot.get_attribute('role')=='img'
+                assert '33.3%' in plot.get_attribute('aria-label')
+                assert not plot.locator('polyline').count()
+            if mode in ('flat','change'):
+                expect(plot).to_be_visible()
+                assert plot.get_attribute('role')=='slider'
+                assert page.evaluate("getComputedStyle(document.querySelector('button')).transitionDuration")=='0s'
+                for width in [320,360,390,768,816,1280]:
+                    page.set_viewport_size(dict(width=width,height=800))
+                    page.wait_for_function("document.querySelector('#plot svg .track').getAttribute('x2')==document.querySelector('#plot').clientWidth")
+                    plot.focus()
+                    plot.press('Home')
+                    assert plot.get_attribute('aria-valuenow')=='0'
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                    ys=[xy.split(',')[1] for xy in plot.locator('.trace.human').get_attribute('points').split()]
+                    assert (len(set(ys))==1)==(mode=='flat')
+                    plot.press('ArrowRight')
+                    assert plot.get_attribute('aria-valuenow')=='1'
+                    if mode=='change':assert 'Human 100%' in plot.get_attribute('aria-valuetext')
+                    plot.press('End')
+                    assert plot.get_attribute('aria-valuenow')==plot.get_attribute('aria-valuemax')
+                    plot.press('Escape')
+                assert not posts
             if mode=='old': assert 'Last X follower snapshot' in page.locator('.goal p').inner_text()
             if mode=='missing': assert page.locator('progress').is_hidden()
             first.focus()

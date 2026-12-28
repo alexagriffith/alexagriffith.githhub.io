@@ -30,13 +30,13 @@ a{display:flex;align-items:center;gap:.45em;min-height:46px;padding:0 .48em;colo
 a:hover{text-decoration:underline;text-underline-offset:4px}
 nav svg{width:1.1em;height:1.1em;flex:none;stroke:currentColor;stroke-width:2;fill:none}
 a:focus-visible{outline:3px solid #ffdb64;outline-offset:-4px}
-.art{height:clamp(144px,27svh,260px);border-bottom:2px solid var(--blue);background:#f94479}
+.art{height:clamp(120px,19svh,190px);border-bottom:2px solid var(--blue);background:#f94479}
 img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
-section{padding:clamp(18px,5.5vw,30px)}
-h1{font:italic 700 clamp(2.6rem,13.75vw,4.4rem)/1 "AV Display","Arial Narrow",sans-serif;letter-spacing:-.025em;color:var(--blue);margin:0 0 .45em}
+section{min-width:0;padding:clamp(16px,5.15vw,28px)}
+h1{font:italic 700 clamp(2.6rem,13.75vw,4.4rem)/1 "AV Display","Arial Narrow",sans-serif;letter-spacing:-.025em;color:var(--blue);margin:0 0 .34em}
 h1 span{color:var(--hot)}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-button{appearance:none;display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:12px 4px;
+button{appearance:none;display:grid;justify-items:center;align-content:center;gap:6px;min-height:88px;padding:12px 4px;
   border:2px solid var(--color);border-radius:10px;background:var(--base);color:var(--color);
   font:700 1rem/1.2 "AV Text",system-ui,sans-serif;cursor:pointer;box-shadow:0 3px var(--color);
   transition:transform .15s}
@@ -49,11 +49,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media(hover:hover){button:enabled:hover{transform:translateY(-2px)}}
 button:enabled:active{transform:translateY(2px)}
 button:disabled{cursor:default}
-button span{font-size:.94rem}
+button span{font-size:clamp(1.9rem,8.3vw,2.3rem);line-height:1;letter-spacing:-.04em}
+button strong{font-size:.85rem}
+button svg{width:21px;height:21px}
 @media(max-width:360px){.meta{flex-direction:column}}
 .meta,.scale{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
-.meta{margin-top:18px;min-height:1.5em;font-size:.87rem;color:var(--dim)}
-.goal{border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
+.meta{justify-content:center;margin-top:13px;min-height:1.4em;font-size:.87rem;color:var(--dim)}
+.goal{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
 h2,.scale span{font-weight:700;font-size:1rem;margin:0}
 .scale span{color:var(--blue)}
 progress{display:block;appearance:none;width:100%;height:13px;overflow:hidden;border:none;border-radius:3px;background:#dfddf4;color:var(--bar);margin:12px 0}
@@ -62,23 +64,81 @@ progress::-webkit-progress-value{background:var(--bar)}
 progress::-moz-progress-bar{background:var(--bar)}
 p{margin:0;color:var(--dim);font-size:.815rem}
 @media(min-width:51rem){
-  main{width:min(100%,59rem);display:grid;grid-template-columns:40% minmax(0,1fr)}
+  main{width:min(100%,63rem);display:grid;grid-template-columns:39% minmax(0,1fr)}
   nav{grid-column:1/-1;padding:0 .875rem}a{min-height:50px}
   .art{height:auto;position:relative;border-bottom:none;border-right:2px solid var(--blue)}
   img{position:absolute;inset:0}
-  section{padding:clamp(32px,4vw,52px) clamp(30px,4vw,50px)}
-  h1{font-size:clamp(3.75rem,7.5vw,5.1rem)}
+  section{padding:clamp(24px,3vw,40px) clamp(28px,3.8vw,48px)}
+  h1{font-size:clamp(3.5rem,6.75vw,4.65rem)}
   button{min-height:102px;padding:16px 6px;font-size:1.16rem}
-  .goal{margin-top:32px;padding-top:30px}
+  .goal{margin-top:22px;padding-top:20px}
+  button strong{font-size:.98rem}
+  button span{font-size:2.45rem}
   .meta{font-size:.95rem}
   h2,.scale span{font-size:1.135rem}
   p{font-size:.9rem}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}button:hover,button:active{transform:none}}
 @media(forced-colors:active){button[aria-pressed=true]{border:4px double Highlight}}
+.goal p{text-wrap:balance}
+.meta{align-items:center;text-align:center}
+figure{container-type:inline-size}
+@container (max-width:325px){
+  .key{gap:10px;font-size:.75rem}
+  .key span{gap:4px}
+  .key span::before{width:12px}
+  figcaption h2{font-size:.93rem}
+}
+@container (max-width:285px){
+  figcaption:has(.key[data-inspect]) h2{position:absolute;clip-path:inset(50%)}
+  .key[data-inspect]{width:100%;justify-content:space-between}
+}
+@media(max-width:359px){
+  .goal time{display:block}
+}
 #retry{--color:var(--blue);--base:var(--paper);padding:8px 18px;margin:12px 0;min-height:44px}
 [hidden]{display:none!important}
 button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+figure{margin:20px 0 0}
+figcaption,.key,.dates,.key span{display:flex;align-items:center}
+figcaption,.dates{justify-content:space-between;gap:5px;flex-wrap:wrap}
+figcaption{min-height:24px}
+.key{gap:14px;font-size:.8125rem;font-weight:700}
+.key span{gap:6px}
+.human{color:var(--blue)}
+.bot{color:var(--hot)}
+.key span::before{content:"";width:16px;border-top:3px solid}
+.key .bot::before{border-top-style:dashed}
+.plot{display:grid;grid-template-columns:minmax(0,1fr) 2.7rem;position:relative;margin-top:10px}
+.axis,.dates{font-size:.75rem;color:var(--dim)}
+.axis{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;line-height:16px}
+#plot{grid-column:1;grid-row:1;min-width:0;position:relative;height:clamp(100px,14svh,138px);touch-action:pan-y pinch-zoom}
+#plot[role=slider]{cursor:crosshair}
+#plot:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+#plot svg{width:100%;height:100%;display:block;overflow:visible}
+.track{stroke:var(--line);stroke-dasharray:3 4}
+.mid{stroke:#9d98b9}
+.trace{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.trace.bot{stroke-dasharray:7 5}
+.guide{stroke:var(--dim);stroke-dasharray:3 3}
+.marker{fill:currentColor;stroke:var(--window);stroke-width:2}
+.dates{margin:4px 2.7rem 0 0;line-height:1.4}
+.dates:has(:only-child){justify-content:center}
+@media(max-width:359px){
+  .key{gap:8px;font-size:.75rem}
+  .key span::before{width:10px}
+  .dates{font-size:.7rem}
+}
+@media(min-width:51rem){
+  figure{margin-top:24px}
+  #plot{height:clamp(128px,18svh,178px)}
+  .key{font-size:.9rem}
+}
+@media(forced-colors:active){
+  .trace{stroke:CanvasText}
+  .marker{fill:CanvasText;stroke:Canvas}
+  .track,.guide{stroke:GrayText}
+}
 </style>
 </head>
 <body>
@@ -103,13 +163,28 @@ button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
     <div class="meta" role="status" aria-atomic="true"><span id="status">Loading votes…</span></div>
     <button id="retry" type="button" hidden>Retry</button>
     <noscript><style>.meta,.choices{display:none}</style><p>Enable JavaScript to vote.</p></noscript>
+    <figure hidden id="trend" aria-labelledby="share">
+      <figcaption>
+        <h2 id="share">Vote share</h2>
+        <div class="key" aria-hidden="true">
+          <span class="human">Human</span><span class="bot">Bot</span>
+        </div>
+      </figcaption>
+      <div class="plot">
+        <div class="axis" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
+        <div id="plot" aria-label="Vote share over time">
+          <svg aria-hidden="true" focusable="false"></svg>
+        </div>
+      </div>
+      <div class="dates" aria-hidden="true"></div>
+    </figure>
     <div class="goal">
-      <div class="scale"><h2 id="goal">Reveal at 10K</h2><span>2,748 / 10,000</span></div>
-      <progress aria-labelledby="goal" aria-valuetext="2,748 of 10,000 X followers" value="2748" max="10000"></progress>
-      <p>X followers as of <time datetime="2026-12-28T14:36:00-05:00">Dec 28, 2026 at 2:36 PM ET</time></p>
+      <div class="scale"><h2 id="goal">Reveal at 10K</h2><span>2,963 / 10,000</span></div>
+      <progress aria-labelledby="goal" aria-valuetext="2,963 of 10,000 X followers" value="2963" max="10000"></progress>
+      <p>X followers as of <time datetime="2026-12-28T15:06:00-05:00">Dec 28, 2026 at 3:06 PM ET</time></p>
     </div>
   </section>
 </main>
-<script src="poll.js?v=percentages"></script>
+<script src="poll.js?v=share1"></script>
 </body>
 </html>

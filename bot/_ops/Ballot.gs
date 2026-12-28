@@ -1,4 +1,4 @@
-// Is Alexa a bot? Only aggregate counts and fixed-window limits persist.
+// Is Alexa a bot? Store only aggregates, vote shares and fixed-window limits.
 // Cached one-use ballot tickets expire after five minutes. No account data.
 function reply_(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
@@ -12,10 +12,23 @@ function load_(key) {
   const raw = PropertiesService.getScriptProperties().getProperty(key);
   const p = raw === null ? {human:0,bot:0,day:0,minute:0,daily:0,burst:0} : JSON.parse(raw);
   if (!['human','bot','day','minute','daily','burst'].every(k => Number.isSafeInteger(p[k]) && p[k]>=0)) throw Error('Counter unavailable');
+  // The initial public sample is a read-only observation from Dec 28, 20:01:26 UTC.
+  // Never initialize counts from a chart or carry public history into the test poll.
+  if (!Array.isArray(p.trend)) p.trend = key==='public' && p.human+p.bot ? [[1798488086,333]] : [];
   return p;
 }
+function observe_(p, now) {
+  // Unix seconds and human tenths of a percent. One last observation per
+  // active five-minute interval, bounded to stay inside one script property.
+  const t=Math.floor(now/1000), pct=Math.round(1000*p.human/(p.human+p.bot));
+  const points=p.trend.slice(-288);
+  const last=points[points.length-1];
+  if (last && Math.floor(last[0]/300)===Math.floor(t/300)) points.pop();
+  points.push([t,pct]);
+  p.trend=points.slice(-288);
+}
 function result_(p) {
-  return {human:p.human,bot:p.bot};
+  return {human:p.human,bot:p.bot,trend:p.trend};
 }
 function doGet(e) {
   try {
@@ -55,6 +68,7 @@ function doPost(e) {
       return reply_({error:'limit'});
     }
     p[choice]++; p.burst++; p.daily++;
+    observe_(p,now);
     cache.put(id,'pending',300);
     if (cache.get(id)!=='pending') return reply_({error:'busy'});
     PropertiesService.getScriptProperties().setProperty(key,JSON.stringify(p));
