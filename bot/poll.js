@@ -148,7 +148,7 @@ async function cast(value) {
       pending = null;
       rememberPending();
       ticket = '';
-      failure('Ballot expired. Please refresh.');
+      failure('Select Retry, then choose again.');
       return;
     }
     if (data.vote !== value || !data[value]) throw Error();
@@ -158,7 +158,7 @@ async function cast(value) {
     refreshAt = Date.now() + 30000;
   } catch {
     uncertain = !!pending;
-    failure(pending ? 'Vote unconfirmed. Retry this ballot.' : 'Couldn’t load a ballot.');
+    failure(pending ? 'Vote unconfirmed. Select Retry.' : 'Couldn’t load the poll.');
   } finally {
     busy = false;
     lockButtons();
@@ -177,7 +177,7 @@ document.addEventListener('visibilitychange', () => {
 restorePending();
 if (pending) {
   uncertain = true;
-  statusLine.textContent = 'Vote unconfirmed. Retry this ballot.';
+  statusLine.textContent = 'Vote unconfirmed. Select Retry.';
   retry.hidden = false;
 } else refresh();
 
