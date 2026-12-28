@@ -208,7 +208,6 @@ body:not(.ready) :is(.switch,.theme){display:none}
 .desk .rim{display:block;position:fixed;inset:var(--head) 0 0;z-index:8;pointer-events:none}
 .rim svg{display:block;width:100%;height:100%}
 .desk .rim::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:112px;background:linear-gradient(#e6d5f700,#e4d2f6 58%);transition:opacity 260ms}
-.desk .rim::after{content:"";position:absolute;inset:100% 0 auto;height:60vh;background:#2a1540}
 .dark.desk .rim::before{background:linear-gradient(#1f1d4200,#211d46 58%)}
 .desk.zoomed .rim::before{opacity:0}
 .desk .look{display:block;position:fixed;z-index:9;left:50%;bottom:0;translate:-50% 0;color:#fff}
@@ -490,6 +489,17 @@ footer a{display:flex;align-items:center;min-height:44px;font-weight:600}
 @media(max-width:350px){
   .brand{font-size:18px}.switch span{padding:0 6px}
 }
+/* On touch screens the page itself stays still and each section scrolls inside the headset, so the
+   browser's own bars never move the frame and nothing shows beneath them. */
+@media(pointer:coarse){
+  html:has(.desk){height:100%;overflow:hidden;background:#2a1540}
+  .desk{height:100vh;height:100dvh;overflow:hidden}
+  .desk .stage{height:calc(100vh - var(--head));height:calc(100dvh - var(--head));min-height:0;padding:0}
+  .desk .reel{display:flex;flex-direction:column;height:100%;overflow:hidden auto;padding:44px 0 60px;scroll-padding-top:14px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
+  .desk .reel::-webkit-scrollbar{display:none}
+  .desk .ring{flex:1 0 auto;padding-bottom:60px;overflow:clip}   /* the sections to either side must not add to the scroll */
+}
+@media(pointer:coarse) and (max-width:720px){.desk .reel{padding:26px 0 40px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.switch input:checked+span{outline:2px solid Highlight}}
 @media print{.mast,.look,.rim,.sea,footer{display:none}}
@@ -567,7 +577,7 @@ html.boot.opening body::before{background:#ffe2f4 url(data:image/jpeg;base64,/9j
 <main id="main" tabindex="-1">
 <div class="stage">
 
-  <div class="ring">
+  <div class="reel"><div class="ring">
   <div class="view wrap home" data-name="About Me">
     <section class="window" id="about" aria-labelledby="t-about">
       <header class="bar"><h2 id="t-about">About Me</h2></header>
@@ -801,7 +811,7 @@ html.boot.opening body::before{background:#ffe2f4 url(data:image/jpeg;base64,/9j
       </div>
     </section>
   </div>
-  </div>
+  </div></div>
 
   <div class="look">
     <button type="button"><span>Zoom out</span></button>
@@ -831,7 +841,10 @@ const store = {
    Interactive opens one section at a time as a large popup. Zoom out and all of
    them hang in front of you; pick one to go in. */
 const places = $$('.view'), windows = $$('.window');
-const stage = $('.stage'), ring = $('.ring');
+const stage = $('.stage'), ring = $('.ring'), reel = $('.reel');
+const inside = matchMedia('(pointer:coarse)');                       // touch screens scroll inside the headset
+const scrolled = () => body.classList.contains('desk') && inside.matches ? reel.scrollTop : scrollY;
+const scrollUp = () => { reel.scrollTop = 0; scrollTo(0, 0) };
 const isDesk = () => body.classList.contains('desk');
 let left = { i: -1, y: 0 };
 let at = 0, look = 0, turning = 0, stride = 1000, zoomed = false, speed = 0, flights = [];
@@ -982,7 +995,7 @@ function zoom(out) {                               // the popup grows out of its
   flights = [];
   places.forEach(v => v.classList.remove('leaving'));
   map.classList.remove('passing');
-  const v = places[at], box = doors[at], y = scrollY;
+  const v = places[at], box = doors[at], y = scrolled();
   if (!out) light(at);
   const from = () => (big.offsetWidth ? big : home === '2' ? box : $('.holo', box)).getBoundingClientRect();
   let c = out ? null : from();
@@ -997,7 +1010,7 @@ function zoom(out) {                               // the popup grows out of its
     look = at; speed = 0;
     face(at);
   }
-  scrollTo(0, 0);
+  scrollUp();
   if (out) { light(at); c = from(); box.focus({ preventScroll: true }); preview() }
   const land = () => { v.classList.remove('leaving'); map.classList.remove('passing') };
   if (still()) { land(); return }
@@ -1016,11 +1029,11 @@ function zoom(out) {                               // the popup grows out of its
 lens.onclick = () => zoom(!zoomed);
 
 function pose() {
-  ring.style.perspectiveOrigin = `50% ${scrollY + innerHeight * .4}px`;
+  ring.style.perspectiveOrigin = `50% ${scrolled() + innerHeight * .4}px`;
   places.forEach((v, i) => {
     const o = i - look, far = Math.abs(o);
     v.style.visibility = far > .98 ? 'hidden' : '';
-    const y = i === at ? 0 : i === left.i ? -left.y : scrollY;
+    const y = i === at ? 0 : i === left.i ? -left.y : scrolled();
     v.style.transform = far < .001 ? 'none' : `translate(${o * stride}px,${y}px) translateZ(${-far * 180}px) rotateY(${o * -32}deg)`;
     v.style.opacity = far < .001 ? '' : Math.max(0, 1 - far) ** .7;
   });
@@ -1069,6 +1082,7 @@ addEventListener('resize', () => { if (!isDesk()) return; frameView(); if (zoome
 if (window.ResizeObserver) new ResizeObserver(() => { if (isDesk()) frameView() }).observe($('.rim'));
 window.visualViewport?.addEventListener('resize', () => { if (isDesk()) frameView() });
 addEventListener('scroll', () => { if (isDesk() && !zoomed && look !== at) pose() }, { passive: true });
+reel.addEventListener('scroll', () => { if (reel.scrollLeft) reel.scrollLeft = 0; if (isDesk() && !zoomed && look !== at) pose() }, { passive: true });
 
 /* Swipe or drag moves to the next section. A click outside the popup closes it. */
 let grab = null, dragged = false;
@@ -1170,13 +1184,13 @@ function route() {
   const next = places.indexOf(win.closest('.view'));
   if (zoomed) { at = next; zoom(false) } else {
     if (next !== at) {
-      left = { i: at, y: scrollY };
+      left = { i: at, y: scrolled() };
       places.forEach((v, i) => v.classList.toggle('was', i === at));
     }
     face(next);
   }
   const first = $('.window', places[at]);
-  if (target === first || target.id === 'podcasts' || target.id === 'top') scrollTo(0, 0);
+  if (target === first || target.id === 'podcasts' || target.id === 'top') scrollUp();
   else target.scrollIntoView({ block: 'start' });
   win.tabIndex = -1;
   win.focus({ preventScroll: true });
@@ -1223,7 +1237,7 @@ $('.switch').addEventListener('change', e => {
   const mode = e.target.value;
   if (mode === 'desk') {                          // land on whatever was being read
     at = Math.max(0, places.findIndex(v => v.getBoundingClientRect().bottom > innerHeight * .3));
-    setMode('desk'); scrollTo(0, 0);
+    setMode('desk'); scrollUp();
   } else {
     setMode('page');
     if (at) places[at].scrollIntoView({ block: 'start' }); else scrollTo(0, 0);
@@ -1628,7 +1642,7 @@ function loadArt() {
 async function reveal() {
   const key = 'alexaverse:headset';
   const frame = params.has('frame') ? Math.max(0, Math.min(1.41, +params.get('frame') || 0)) : null;
-  if (!isDesk() || still() || location.hash || scrollY > 1) return;
+  if (!isDesk() || still() || location.hash || scrolled() > 1) return;
   if (frame === null && !params.has('reveal') && store.get(key)) return;
 
   if (document.hidden) await new Promise(ok => document.addEventListener('visibilitychange', ok, { once: true }));
@@ -1639,7 +1653,7 @@ async function reveal() {
   let done = false, raf = 0, safety = 0, travel = null;
   const events = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll', 'hashchange', 'pagehide'];
   let x = 0, y = 0;                                  // the headset leans toward the cursor
-  const skip = e => { if (e.type !== 'scroll' || scrollY > 8) finishReveal(true) };
+  const skip = e => { if (e.type !== 'scroll' || scrolled() > 8) finishReveal(true) };
   finishReveal = quick => {
     if (done) return;
     done = true; uncover();
@@ -1885,7 +1899,7 @@ setMode(saved === 'page' || saved === 'desk' ? saved : reduced.matches ? 'page' 
 body.classList.add('ready');
 if (location.hash) {
   route(); cancelAnimationFrame(turning); look = at; speed = 0; if (isDesk()) pose();
-  addEventListener('load', () => setTimeout(() => { if (isDesk() && !zoomed && scrollY < 200) route() }), { once: true });
+  addEventListener('load', () => setTimeout(() => { if (isDesk() && !zoomed && scrolled() < 200) route() }), { once: true });
 }
 if (params.has('home')) { zoom(true); uncover() } else reveal().catch(() => finishReveal()).finally(uncover);
 })();
