@@ -245,6 +245,8 @@ a.join{border-color:#a41557;color:#fff;background:#a41557}
 a.join:hover{border-color:#c21d6a;color:#fff;background:#c21d6a;text-decoration:none}
 /* Sub-headings look the same whether or not they fold. */
 :is(.inside h3,.part>summary){display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:var(--hit);margin:0;padding:6px 16px;border-radius:var(--r);background:var(--tint);color:var(--blue);font-size:var(--t-sub);font-weight:600;line-height:1.25}
+.plain{align-self:center;display:inline-flex;align-items:center;min-height:var(--hit);margin:8px 0 6px;padding:0 18px;border:1px solid var(--edge);border-radius:var(--r);background:var(--window);color:var(--blue);font-weight:600;text-decoration:none}
+.plain:hover{border-color:var(--hot);color:var(--hot);text-decoration:none}
 .groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;width:100%;padding:6px 0 10px}
 .groups>div:first-child{grid-column:1/-1}
 .groups h3{display:flex;align-items:center;gap:14px;min-height:0;margin:0 0 14px;padding:0;background:none;color:var(--hot);font-size:var(--t-sub)}
@@ -637,6 +639,7 @@ html.boot.opening body::before{background:#ffe2f4 url(data:image/jpeg;base64,/9j
     <section class="window" id="links" aria-labelledby="t-link-list">
       <header class="bar"><h2 id="t-link-list">Links</h2></header>
       <div class="inside">
+        <a class="plain" href="/links/">Open the simple links page</a>
         <div class="groups">
           <div><h3>Media</h3>
         <div class="cards">
