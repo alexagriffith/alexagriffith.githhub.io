@@ -1,7 +1,6 @@
 // This public URL accepts only anonymous ballots and serves aggregate totals.
 const endpoint = 'https://script.google.com/macros/s/AKfycbxdOMS2GLpiTmxM2VmN67AZ3gKZFi4-wFg_VIDUVMg6MBHY4MSmBYc1I_aiU53rMj3HiQ/exec';
 const buttons = [...document.querySelectorAll('.choices button')];
-const totalLabel = document.getElementById('total');
 const statusLine = document.getElementById('status');
 const retry = document.getElementById('retry');
 const key = 'alexa-bot-vote-v1';
@@ -64,7 +63,6 @@ function totals(data) {
     result.hidden = !total;
     result.textContent = total ? percent + '%' : '';
   }
-  totalLabel.textContent = total.toLocaleString('en-US') + (total === 1 ? ' vote' : ' votes');
 }
 async function request(wantTicket, ballot) {
   const controller = new AbortController();
@@ -95,7 +93,6 @@ async function getCounts() {
 function failure(message) {
   statusLine.textContent = message;
   retry.hidden = false;
-  if (highestTotal < 0) totalLabel.textContent = '';
 }
 async function refresh() {
   if (busy || pending) return;

@@ -40,7 +40,7 @@ with sync_playwright() as pw:
             req = route.request
             if req.url.startswith('http://127.0.0.1:8764/'):
                 if req.url==base and mode in ['missing','old']:
-                    return route.fulfill(content_type='text/html', body=sample.replace('2026-12-28T13:31:00-05:00','2001-01-01T00:00:00Z' if mode=='old' else ''))
+                    return route.fulfill(content_type='text/html', body=sample.replace(re.search(r'<time datetime="([^"]+)"',sample)[1],'2001-01-01T00:00:00Z' if mode=='old' else ''))
                 return route.continue_()
             assert req.url.startswith('https://script.google.com/macros/s/')
             assert not req.headers.get('cookie') and not req.headers.get('referer')
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
         else:
             expect(first).to_be_enabled()
             if mode=='zero':
-                assert page.locator('#total').inner_text()=='0 votes' and not page.locator('button span:visible').count()
+                assert not page.locator('button span:visible').count()
                 for w in [320,360,375,390,412,768,815,816,900,1280,1440]:
                     page.set_viewport_size(dict(width=w,height=800))
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
@@ -87,6 +87,8 @@ with sync_playwright() as pw:
                 expect(page.locator('#status')).to_have_text('You voted HUMAN')
                 assert first.is_disabled() and page.locator('[value=bot]').is_disabled()
             assert len(posts)==(2 if mode in ['timeout','dropped'] else 1) and len(set(posts))==1
+        assert not page.locator('#total').count()
+        assert not re.search(r'\b[\d,]+\s+votes?\b', page.locator('body').inner_text(), re.I)
         assert not errors,errors
         print('PASS',mode,flush=True)
         page.close()

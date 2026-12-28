@@ -53,7 +53,6 @@ button span{font-size:.94rem}
 @media(max-width:360px){.meta{flex-direction:column}}
 .meta,.scale{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
 .meta{margin-top:18px;min-height:1.5em;font-size:.87rem;color:var(--dim)}
-#total{font-weight:700;color:var(--ink)}
 .goal{border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
 h2,.scale span{font-weight:700;font-size:1rem;margin:0}
 .scale span{color:var(--blue)}
@@ -101,16 +100,16 @@ button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
         <span hidden></span>
       </button>
     </div>
-    <div class="meta" role="status" aria-atomic="true"><span id="total"></span><span id="status">Loading votes…</span></div>
+    <div class="meta" role="status" aria-atomic="true"><span id="status">Loading votes…</span></div>
     <button id="retry" type="button" hidden>Retry</button>
     <noscript><style>.meta,.choices{display:none}</style><p>Enable JavaScript to vote.</p></noscript>
     <div class="goal">
-      <div class="scale"><h2 id="goal">Reveal at 10K</h2><span>2,203 / 10,000</span></div>
-      <progress aria-labelledby="goal" aria-valuetext="2,203 of 10,000 X followers" value="2203" max="10000"></progress>
-      <p>X followers as of <time datetime="2026-12-28T13:42:00-05:00">Dec 28, 2026 at 1:42 PM ET</time></p>
+      <div class="scale"><h2 id="goal">Reveal at 10K</h2><span>2,748 / 10,000</span></div>
+      <progress aria-labelledby="goal" aria-valuetext="2,748 of 10,000 X followers" value="2748" max="10000"></progress>
+      <p>X followers as of <time datetime="2026-12-28T14:36:00-05:00">Dec 28, 2026 at 2:36 PM ET</time></p>
     </div>
   </section>
 </main>
-<script src="poll.js"></script>
+<script src="poll.js?v=percentages"></script>
 </body>
 </html>

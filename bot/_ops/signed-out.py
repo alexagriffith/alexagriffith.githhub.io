@@ -18,9 +18,11 @@ def trial(r):
  r.continue_()
 posts=[]
 def state(p):
- p.wait_for_function("document.querySelector('#total').textContent.length>0 || !document.querySelector('#retry').hidden",timeout=33000)
+ p.wait_for_function("document.querySelector('#status').textContent!=='Loading votes…' || !document.querySelector('#retry').hidden",timeout=33000)
  assert p.locator('#retry').is_hidden(),p.locator('#status').inner_text()
- return int(p.locator('#total').inner_text().split()[0].replace(',',''))
+ assert not p.locator('#total').count()
+ assert not re.search(r'\b[\d,]+\s+votes?\b',p.locator('body').inner_text(),re.I)
+ return p.locator('.choices button span').all_text_contents()
 with sync_playwright() as pw:
  pages=[]
  for kind,w,h in [('chromium',1280,800),('webkit',390,844)]:
@@ -47,19 +49,20 @@ with sync_playwright() as pw:
  a,b=pages
  n=state(a)
  assert n==state(b)
- for p,vote,num in [(a,'human',n+1),(b,'bot',n+2)]:
+ for p,vote in [(a,'human'),(b,'bot')]:
   button=p.locator('button[value='+vote+']')
   if p==a: button.focus();p.keyboard.press('Enter');p.keyboard.press('Enter')
   else:button.tap()
   p.wait_for_function("document.querySelector('#status').textContent.startsWith('You voted') || !document.querySelector('#retry').hidden")
-  print(p.locator('#status').inner_text(),p.locator('#total').inner_text(),p.locator('.choices button span').all_text_contents(),flush=True)
-  assert state(p)==num and button.get_attribute('aria-pressed')=='true'
+  print(p.locator('#status').inner_text(),p.locator('.choices button span').all_text_contents(),flush=True)
+  latest=state(p)
+  assert button.get_attribute('aria-pressed')=='true'
   assert p.locator('.choices button:disabled').count()==2
  for p in pages:
   p.reload(wait_until='domcontentloaded')
-  assert state(p)==n+2
+  assert state(p)==latest
   assert p.locator('.choices button[aria-pressed=true]').count()==1
-  print('after reload',p.locator('#status').inner_text(),p.locator('#total').inner_text(),p.locator('.choices button span').all_text_contents(),flush=True)
+  print('after reload',p.locator('#status').inner_text(),p.locator('.choices button span').all_text_contents(),flush=True)
   assert abs(sum(float(x.strip('%')) for x in p.locator('.choices button span').all_text_contents())-100)<.001
  assert posts==['human','bot'],posts
  print('PASS: only two isolated trial votes')
