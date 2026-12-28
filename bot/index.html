@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Human or bot? Vote before Alexa hits 10,000 followers on X.">
+<meta property="og:image" content="https://alexagriffith.com/assets/alexaverse/wipe-visor.jpg">
+<link rel="canonical" href="https://alexagriffith.com/bot/">
+<meta name="referrer" content="no-referrer">
+<title>Is Alexa a bot? | Alexa Griffith</title>
+<style>
+@font-face{font-family:"AV Display";src:url("../assets/alexaverse/barlow.ttf") format("truetype");font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:"AV Text";src:url("../assets/alexaverse/space-grotesk.ttf") format("truetype");font-weight:300 700;font-display:swap}
+:root{--blue:#192e91;--bar:#293fa4;--hot:#a41557;--paper:#e8e4fd;--ink:#151636;--dim:#555475;--line:#c9c4e5;--window:#faf8ff}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+  padding:clamp(12px,3.6vw,40px);font:500 1rem/1.4 "AV Text",system-ui,sans-serif;
+  background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;
+  background-image:linear-gradient(#293fa409 1px,transparent 1px),linear-gradient(90deg,#293fa409 1px,transparent 1px);
+  background-size:32px 32px
+}
+main{
+  width:min(100%,29rem);min-width:0;background:var(--window);
+  border:2px solid var(--blue);border-radius:14px;overflow:hidden;
+  box-shadow:4px 5px 0 #293fa44a
+}
+nav{display:flex;align-items:center;justify-content:space-between;background:var(--bar);padding:0 .5rem;gap:.25rem;flex-wrap:wrap}
+a{display:flex;align-items:center;gap:.45em;min-height:46px;padding:0 .48em;color:white;text-decoration:none;font-weight:650;font-size:clamp(.835rem,3.6vw,.95rem)}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+nav svg{width:1.1em;height:1.1em;flex:none;stroke:currentColor;stroke-width:2;fill:none}
+a:focus-visible{outline:3px solid #ffdb64;outline-offset:-4px}
+.art{height:clamp(144px,27svh,260px);border-bottom:2px solid var(--blue);background:#f94479}
+img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+section{padding:clamp(18px,5.5vw,30px)}
+h1{font:italic 700 clamp(2.6rem,13.75vw,4.4rem)/1 "AV Display","Arial Narrow",sans-serif;letter-spacing:-.025em;color:var(--blue);margin:0 0 .45em}
+h1 span{color:var(--hot)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button{appearance:none;display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:12px 4px;
+  border:2px solid var(--color);border-radius:10px;background:var(--base);color:var(--color);
+  font:700 1rem/1.2 "AV Text",system-ui,sans-serif;cursor:pointer;box-shadow:0 3px var(--color);
+  transition:transform .15s}
+.choices button:first-child{--base:#e5ebff;--color:var(--blue)}
+.choices button:last-child{--base:#ffe2f1;--color:var(--hot)}
+button svg{width:26px;height:26px;fill:currentColor}
+button strong{display:flex;gap:.5em;align-items:center;letter-spacing:.045em;flex-wrap:wrap;justify-content:center}
+button[aria-pressed=true]{background:var(--color);color:white;box-shadow:0 3px var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media(hover:hover){button:enabled:hover{transform:translateY(-2px)}}
+button:enabled:active{transform:translateY(2px)}
+button:disabled{cursor:default}
+button span{font-size:.94rem}
+@media(max-width:360px){.meta{flex-direction:column}}
+.meta,.scale{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.meta{margin-top:18px;min-height:1.5em;font-size:.87rem;color:var(--dim)}
+#total{font-weight:700;color:var(--ink)}
+.goal{border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
+h2,.scale span{font-weight:700;font-size:1rem;margin:0}
+.scale span{color:var(--blue)}
+progress{display:block;appearance:none;width:100%;height:13px;overflow:hidden;border:none;border-radius:3px;background:#dfddf4;color:var(--bar);margin:12px 0}
+progress::-webkit-progress-bar{background:#dfddf4}
+progress::-webkit-progress-value{background:var(--bar)}
+progress::-moz-progress-bar{background:var(--bar)}
+p{margin:0;color:var(--dim);font-size:.815rem}
+@media(min-width:51rem){
+  main{width:min(100%,59rem);display:grid;grid-template-columns:40% minmax(0,1fr)}
+  nav{grid-column:1/-1;padding:0 .875rem}a{min-height:50px}
+  .art{height:auto;position:relative;border-bottom:none;border-right:2px solid var(--blue)}
+  img{position:absolute;inset:0}
+  section{padding:clamp(32px,4vw,52px) clamp(30px,4vw,50px)}
+  h1{font-size:clamp(3.75rem,7.5vw,5.1rem)}
+  button{min-height:102px;padding:16px 6px;font-size:1.16rem}
+  .goal{margin-top:32px;padding-top:30px}
+  .meta{font-size:.95rem}
+  h2,.scale span{font-size:1.135rem}
+  p{font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:hover,button:active{transform:none}}
+@media(forced-colors:active){button[aria-pressed=true]{border:4px double Highlight}}
+#scope{margin-top:8px;font-size:.78rem}
+#retry{--color:var(--blue);--base:var(--paper);padding:8px 18px;margin:12px 0;min-height:44px}
+[hidden]{display:none!important}
+button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Links">
+    <a href="https://alexagriffith.com/" rel="noreferrer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 3 2 10l7 7M2 10h16"/></svg>Alexa Griffith</a>
+    <a href="https://x.com/alexa_griffith_/status/2137607729950654974" rel="noreferrer">Original post on X<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+  </nav>
+  <div class="art"><img src="../assets/alexaverse/wipe-visor.jpg" alt="" width="960" height="1200"></div>
+  <section aria-labelledby="question">
+    <h1 id="question">Is Alexa a <span>bot?</span></h1>
+    <div class="choices" role="group" aria-labelledby="question" aria-describedby="scope">
+      <button type="button" value="human" aria-pressed="false" disabled>
+        <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 2h8v2h2v8h-2v2H8v-2H6V4h2zm1 3v6h6V5zM6 15h12v2h3v2h1v4h-3v-3h-2v-2H7v2H5v3H2v-4h1v-2h3z"/></svg>HUMAN</strong>
+        <span hidden></span>
+      </button>
+      <button type="button" value="bot" aria-pressed="false" disabled>
+        <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 1h4v3h-1v2h6v2h2v4h2v5h-2v3h-2v2H5v-2H3v-3H1v-5h2V8h2V6h6V4h-1zM6 9v10h12V9zm2 2h2v3H8zm6 0h2v3h-2zm-5 5h6v1H9z"/></svg>BOT</strong>
+        <span hidden></span>
+      </button>
+    </div>
+    <div class="meta" role="status" aria-atomic="true"><span id="total"></span><span id="status">Loading votes…</span></div>
+    <button id="retry" type="button" hidden>Retry</button>
+    <p id="scope">One vote per browser. Anonymous ballot tickets expire in 5 minutes.</p>
+    <noscript><style>.meta,.choices,#scope{display:none}</style><p>Enable JavaScript to vote.</p></noscript>
+    <div class="goal">
+      <div class="scale"><h2 id="goal">Reveal at 10K</h2><span>2,120 / 10,000</span></div>
+      <progress aria-labelledby="goal" aria-valuetext="2,120 of 10,000 X followers" value="2120" max="10000"></progress>
+      <p>X followers as of <time datetime="2026-12-28T13:31:00-05:00">Dec 28, 2026 at 1:31 PM ET</time></p>
+    </div>
+  </section>
+</main>
+<script src="poll.js"></script>
+</body>
+</html>
