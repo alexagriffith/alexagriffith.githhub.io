@@ -11,12 +11,11 @@ api=re.search(r"const endpoint = '([^']+)'",Path('bot/poll.js').read_text())[1]
 
 def trial(r):
  req=r.request
- assert req.url.split('?')[0]==api
+ if req.url.split('?')[0]!=api or parse_qs(urlsplit(req.url).query).get('trial')!=['1']:
+  return r.abort()
  assert not req.headers.get('cookie') and not req.headers.get('referer')
- target=req.url+('&' if '?' in req.url else '?')+'trial=1'
- assert parse_qs(urlsplit(target).query)['trial']==['1']
  if req.method=='POST': posts.append(req.post_data.split(':')[0])
- r.continue_(url=target)
+ r.continue_()
 posts=[]
 def state(p):
  p.wait_for_function("document.querySelector('#total').textContent.length>0 || !document.querySelector('#retry').hidden",timeout=33000)
@@ -30,6 +29,16 @@ with sync_playwright() as pw:
   p.set_default_timeout(34000)
   p.on('console',lambda m:print('console',m.type,m.text[:115]) if m.type=='error' else None)
   p.on('pageerror',lambda e:print('client error',str(e)[:115]))
+  # Set the query before dispatch. Rewriting a POST in route.continue_ can
+  # alter the response after the Apps Script redirect in Chromium.
+  p.add_init_script("""{
+    const original = window.fetch.bind(window);
+    window.fetch = (input, options) => {
+      const url = new URL(input);
+      if (url.hostname === 'script.google.com') url.searchParams.set('trial','1');
+      return original(url, options);
+    };
+  }""")
   p.route('https://script.google.com/**',trial)
   p.goto(url,wait_until='domcontentloaded')
   print(kind,url,'before',state(p),flush=True)
