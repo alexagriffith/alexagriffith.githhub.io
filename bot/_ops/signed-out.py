@@ -20,7 +20,7 @@ posts=[]
 def state(p):
  p.wait_for_function("document.querySelector('#status').textContent!=='Loading votes…' || !document.querySelector('#retry').hidden",timeout=33000)
  assert p.locator('#retry').is_hidden(),p.locator('#status').inner_text()
- assert not p.locator('#total').count()
+ expect(p.locator('#total')).to_be_hidden()
  assert not re.search(r'\b[\d,]+\s+votes?\b',p.locator('body').inner_text(),re.I)
  return p.locator('.choices button span').all_text_contents()
 with sync_playwright() as pw:

@@ -186,6 +186,11 @@ function totals(data) {
   const total = human + bot;
   if (total < highestTotal) throw Error('Stale tally');
   highestTotal = total;
+  const count = document.getElementById('total');
+  if (count) {
+    count.hidden = total <= 50;
+    count.textContent = count.hidden ? '' : total.toLocaleString('en-US') + ' votes';
+  }
   const pct = total ? Math.round(1000 * human / total) : 0;
   for (const b of buttons) {
     const result = b.querySelector('span');

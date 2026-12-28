@@ -28,7 +28,7 @@ with sync_playwright() as pw:
     if os.getenv('CHROMIUM_BIN'):
         opts['executable_path'] = os.environ['CHROMIUM_BIN']
     browser = pw.chromium.launch(headless=True, **opts)
-    for mode in ['zero','rounding','offline','server','dropped','timeout','busy','expired','stale','missing','old','blocked','flat','change','malformed']:
+    for mode in ['no_count','49','50','51','zero','rounding','offline','server','dropped','timeout','busy','expired','stale','missing','old','blocked','flat','change','malformed']:
         page = browser.new_page(viewport={'width':390,'height':844}, reduced_motion='reduce')
         page.set_default_timeout(4000)
         posts,errors = [],[]
@@ -51,11 +51,15 @@ with sync_playwright() as pw:
                 n = 0 if mode=='zero' else 1
                 now=int(time.time())
                 data={'ticket':str(uuid.uuid4()),'human':n,'bot':2*n}
+                if mode=='no_count': data.pop('human')
+                if mode.isdigit(): data.update(human=int(mode)-25, bot=25)
                 if mode=='flat': data['trend']=[[now-600,333],[now-300,333]]
                 if mode=='change': data['trend']=[[now-900,0],[now-600,1000],[now-300,500]]
                 if mode=='malformed': data['trend']=[None,[now+90,300],[0,0],[now-60,1200]]
                 return route.fulfill(json=data)
             posts.append(req.post_data)
+            if mode.isdigit():
+                return route.fulfill(json={'vote':'human','human':int(mode)-24,'bot':25})
             if mode=='dropped' and len(posts)==1:return route.abort()
             if mode=='timeout':
                 time.sleep(.12)
@@ -66,12 +70,24 @@ with sync_playwright() as pw:
         page.goto(base,wait_until='domcontentloaded')
         page.evaluate('document.fonts.ready')
         first = page.locator('[value=human]')
-        if mode in ['server','offline']:
+        def check_count(n):
+            count = page.locator('#total')
+            expected = f'{n:,} votes' if n > 50 else ''
+            expect(count).to_have_text(expected)
+            assert count.is_visible() == bool(expected)
+            for text in (page.locator('body').inner_text(), page.locator('body').aria_snapshot()):
+                assert re.findall(r'\b[\d,]+\s+votes?\b', text, re.I) == ([expected] if expected else [])
+        if mode in ['server','offline','no_count']:
             expect(page.locator('#retry')).to_be_visible()
             assert first.is_disabled() and not posts
             expect(page.locator('#trend')).to_be_hidden()
         else:
             expect(first).to_be_enabled()
+            if mode.isdigit():
+                check_count(int(mode))
+                for w in [320,390,1080]:
+                    page.set_viewport_size(dict(width=w,height=800))
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             if mode=='zero':
                 expect(page.locator('#trend')).to_be_hidden()
                 assert not page.locator('button span:visible').count()
@@ -119,8 +135,7 @@ with sync_playwright() as pw:
                 expect(page.locator('#status')).to_have_text('You voted HUMAN')
                 assert first.is_disabled() and page.locator('[value=bot]').is_disabled()
             assert len(posts)==(2 if mode in ['timeout','dropped'] else 1) and len(set(posts))==1
-        assert not page.locator('#total').count()
-        assert not re.search(r'\b[\d,]+\s+votes?\b', page.locator('body').inner_text(), re.I)
+        check_count(int(mode)+1 if mode.isdigit() else 0)
         assert not errors,errors
         print('PASS',mode,flush=True)
         page.close()
