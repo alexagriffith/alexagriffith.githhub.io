@@ -35,9 +35,6 @@
     {
       "title": "Bitches & Bots",
       "groups": {
-        "Watch": {
-          "alexas_youtube": "YouTube"
-        },
         "Read": {
           "bitches_bots_substack": "Substack",
           "bitches_bots": "Website"
@@ -46,10 +43,7 @@
           "bitches_bots_instagram": "Instagram"
         }
       },
-      "artwork": "bitchesandbots.jpg",
-      "details": {
-        "alexas_youtube": "@alexasinput"
-      }
+      "artwork": "bitchesandbots.jpg"
     }
   ],
   "root": [
