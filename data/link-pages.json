@@ -35,12 +35,12 @@
     {
       "title": "Bitches & Bots",
       "groups": {
-        "Socials": {
-          "bitches_bots_instagram": "Instagram"
-        },
         "Read": {
           "bitches_bots_substack": "Substack",
           "bitches_bots": "Website"
+        },
+        "Socials": {
+          "bitches_bots_instagram": "Instagram"
         }
       },
       "artwork": "bitchesandbots.jpg"
