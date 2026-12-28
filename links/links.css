@@ -8,6 +8,8 @@
   header{text-align:center;margin-bottom:30px}
   .avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2.5px solid #333f96;box-shadow:3px 4px 0 #8a88c6;background:var(--card);margin-bottom:10px}
   h1{font-size:34px;font-weight:900;letter-spacing:-.02em;margin:0 0 6px}
+  .site{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;padding:0 18px;border:2px solid #333f96;border-radius:12px;background:var(--card);color:var(--ink);font-size:.9375rem;font-weight:800;text-decoration:none}
+  .site:hover{background:#efedff}
   .group{margin:26px 0 6px}
   .group-label{font-family:"JetBrains Mono",monospace;font-size:0.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin:0 4px 14px}
   .group-label::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--parch) 0 6px,transparent 6px 10px)}
